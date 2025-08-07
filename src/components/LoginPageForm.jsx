@@ -66,7 +66,7 @@ function LoginPageForm() {
   };
 
   return (
-    <section className="vh-100" style={{ backgroundColor: '#f8f9fa' }}>
+    <section className="vh-100" style={{ backgroundColor: '#409a40ff' }}>
       <div className="container h-100">
         <div className="row d-flex justify-content-center align-items-center h-100">
           <div className="col-lg-10 col-xl-9">

@@ -54,18 +54,28 @@ const AddProduct = ({isAdmin}) => {
     // if (formdata.image) {
     //   formDataObj.append('product[image]', formdata.image_url);
     // }
+       const token = localStorage.getItem('token');
     console.log("sinhhhhhhhhhhshyammmmmmm", formDataObj);
     fetch('http://localhost:3000/add_products', {
       method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
       body: formDataObj,
     })
+      
       .then((res) => {
+         if (res.status === 401) {
+          localStorage.removeItem('token');
+          window.location.href = '/';
+          return;
+          }
         if (!res.ok) throw new Error('Failed to save');
         return res.json();
       })
       .then((data) => {
         alert('Product added successfully');
-        navigate('/dashboard_admin');
+        navigate('/product_list');
         setFormdata({ name: '', price: '', category_name: '', image: '' });
         setAdding(false);
       })

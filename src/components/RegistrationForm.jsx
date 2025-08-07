@@ -48,6 +48,7 @@ const RegistrationForm = () => {
         if (res.ok && token) {
           localStorage.setItem("jwt", token);
           alert("User registered!");
+          console.log("User registered successfully:", localStorage.getItem("jwt"));
           navigate("/"); 
         } else {
           setError(data.errors ? data.errors.join(', ') : 'Registration failed.');

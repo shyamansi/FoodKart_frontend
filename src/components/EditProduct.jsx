@@ -13,11 +13,25 @@ const EditProduct = ({isAdmin}) => {
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/products/${id}/edit`)
+    const token = localStorage.getItem('token');
+    setLoading(true);
+    fetch(`http://localhost:3000/products/${id}/edit`, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+        
+
       .then((res) => {
+          if (res.status === 401) {
+          localStorage.removeItem('token');
+          window.location.href = '/';
+          return;
+          }
         if (!res.ok) throw new Error('Failed to fetch product');
         return res.json();
       })
+    
       .then((data) => {
         setProduct({
     name: data.name || '',
@@ -70,10 +84,13 @@ const EditProduct = ({isAdmin}) => {
     formDataObj.append('product[price]', product.price);
     formDataObj.append('product[category_name]', product.category_name);
      formDataObj.append('product[image]', product.image);
-   
+    const token = localStorage.getItem('token');
     fetch(`http://localhost:3000/products/${id}`, {
       method: 'PUT',
       body: formDataObj,
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
     })
       .then((res) => {
         if (!res.ok) throw new Error('Failed to update product');
@@ -81,7 +98,7 @@ const EditProduct = ({isAdmin}) => {
       })
       .then(() => {
         setSuccess(true);
-        setTimeout(() => navigate('/dashboard_admin'), 1500);
+        setTimeout(() => navigate('/product_list'), 1500);
       })
       .catch((err) => {
         setError(err.message);

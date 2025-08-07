@@ -19,17 +19,11 @@ const DashboardAdmin = () => {
    <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)' }}>
      <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
        <div className="container-fluid">
-         <a className="navbar-brand d-flex align-items-center" href="/">
-           <span style={{ display: 'inline-flex', alignItems: 'center', marginRight: 10 }}>
-             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-               <circle cx="18" cy="18" r="18" fill="#28a745" />
-               <rect x="10" y="16" width="16" height="8" rx="2" fill="#fff" />
-               <rect x="13" y="12" width="10" height="6" rx="2" fill="#ffc107" />
-               <circle cx="14.5" cy="20" r="1.5" fill="#28a745" />
-               <circle cx="21.5" cy="20" r="1.5" fill="#28a745" />
-             </svg>
+         <a className="navbar-brand d-flex align-items-center" href="/dashboard_admin">
+           <span style={{ display: 'inline-fle  x', alignItems: 'center', marginRight: 10 }}>
+             <img src="/images/logo.png" alt="Hotel Booking Logo" style={{ width: 80 }} />  
            </span>
-           <span>Foodmart Admin</span>
+           <span>Admin</span>
          </a>
          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
            <span className="navbar-toggler-icon"></span>
